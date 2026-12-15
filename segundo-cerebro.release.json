@@ -1,6 +1,6 @@
 {
   "versao_schema": 1,
-  "versao": "1.0.1",
+  "versao": "1.0.2",
   "arquivos": [
     {
       "caminho": ".claude/settings.json",
@@ -75,12 +75,12 @@
     {
       "caminho": ".claude/skills/guarda-constituicao/.claude-plugin/plugin.json",
       "tipo": "fixo",
-      "sha256": "74f98b64daf88d9f395fcd9beca8522ec30cff6ba55f2f6df1397fb78534726a"
+      "sha256": "d19cc4e0ed3bae055672a5cccf378ee944dd21f8d141dfe119d7d0a7e20cc406"
     },
     {
       "caminho": ".claude/skills/guarda-constituicao/README.md",
       "tipo": "fixo",
-      "sha256": "4fa7a81e69a18e258ac9db5bde4d37f0c4e3587dae88abc455c7acee72ecf225"
+      "sha256": "6a6fe758b32e09ed628ee8254b322293f7f3d35eeee3be9cefdc3d187545d352"
     },
     {
       "caminho": ".claude/skills/guarda-constituicao/hooks/hooks.json",
@@ -90,17 +90,17 @@
     {
       "caminho": ".claude/skills/guarda-constituicao/hooks/register.ts",
       "tipo": "fixo",
-      "sha256": "e6a015354b691183bdec785a251e6768bcc062d0c20295a2aab06fc8bebb7469"
+      "sha256": "54c8f5da135c3a9180905b62ea8f53117cf1dea79a41d2a4b5db16e076dcb406"
     },
     {
       "caminho": ".claude/skills/guarda-constituicao/tests/guarda.test.ts",
       "tipo": "fixo",
-      "sha256": "e835a29ba7ae485c2e17e0c45f082d68a112fc8b7b02830b40fcc7464fce4419"
+      "sha256": "70116992ee27ae24082e83badec3d532d3c8c435de112bc554dbc8c97697b935"
     },
     {
       "caminho": ".claude/skills/instalar/SKILL.md",
       "tipo": "fixo",
-      "sha256": "14197f8116d95f7b5d1eccfe3fbf4c8ca0ab14ddcce4ee3749bbb1f0eaed2160"
+      "sha256": "c559d2a742e752ff54404fbeaf320c14d9cd12a6d21b127620df8a3f29103cea"
     },
     {
       "caminho": ".claude/skills/instalar/exemplos.md",
@@ -115,7 +115,7 @@
     {
       "caminho": ".claude/skills/instalar/reference.md",
       "tipo": "fixo",
-      "sha256": "dcb5fb44c49a0a38ee83c25b8c978d698820cce578d9bcd28a733bc42e77057d"
+      "sha256": "9528fe10aee8ea58f79cf180d8d400c176e3510da2efee0663f4b1bbebcecb87"
     },
     {
       "caminho": ".claude/skills/painel-tarefas/.claude-plugin/plugin.json",
@@ -190,7 +190,7 @@
     {
       "caminho": ".claude/skills/processar-reuniao/SKILL.md",
       "tipo": "fixo",
-      "sha256": "6413ce46ce8171551eff81ec2cbdff0dfab0f24ba8da07f9e60fb8aadc5f15e1"
+      "sha256": "fdfb5c61b6b1d00ce46a9f5d085b0565dd845bb5fbeba7b4d657500c4b79ffa4"
     },
     {
       "caminho": ".claude/skills/revisar-memoria/SKILL.md",
@@ -560,7 +560,7 @@
     {
       "caminho": "CLAUDE.md",
       "tipo": "fixo",
-      "sha256": "b82d6c22859e3cb6973a3da9cca1a074d88a5a1541812981de2da1258fbc5484"
+      "sha256": "e9d95495299bf5ce4335f7fcff0afc0960614ec1074d62e1f68075ee904ce354"
     },
     {
       "caminho": "Homepage.md",
@@ -720,17 +720,17 @@
     {
       "caminho": "_docs/Ferramentas.md",
       "tipo": "fixo",
-      "sha256": "52ad6950cffdcea38ef52f2b58e7e94c938ab1889db732282331027c4c1725cc"
+      "sha256": "f5148b1f7c349da452259a7a8b8d97eb9de9a60a0a27824e8c4300756fdb5aab"
     },
     {
       "caminho": "_docs/Manual do Segundo Cérebro.md",
       "tipo": "fixo",
-      "sha256": "6fd599f050b2bfaa7ca2267e39d1590e130fd1f9b081ef695323d43c890ba939"
+      "sha256": "3bb615c978cf78751a4b996b948328a2fe9f9bf48d919cba1692437095abc655"
     },
     {
       "caminho": "_docs/O Método.md",
       "tipo": "fixo",
-      "sha256": "9cb50e8b4bc5c4075b0c47f3ef2de74fcdd65bef586b957e62978f8affaba1f0"
+      "sha256": "d03d858c492a3f57bca6801178483950fb20acbe27f799730c8893057b568086"
     },
     {
       "caminho": "_docs/Roadmap.md",
@@ -858,6 +858,12 @@
     },
     {
       "versao": "1.0.1",
+      "removidos": [],
+      "renomeados": [],
+      "migracoes": []
+    },
+    {
+      "versao": "1.0.2",
       "removidos": [],
       "renomeados": [],
       "migracoes": []

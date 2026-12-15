@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.2 — 2026-12-15
+
+CPF nas notas de conteúdo e commit automático.
+
+- Guarda 1.1.0: a recusa de CPF passa a valer só onde ele não deve ficar: `CLAUDE.md` e `AGENTS.md` (em qualquer pasta), `memory.md` e `memory/`, o framework (`_docs/`, `_templates/`, `.claude/`) e o título ou o nome do arquivo de uma tarefa. Nas notas de conteúdo, inclusive no corpo da tarefa, CPF entra. O `/guarda` lista os lugares e cada recusa diz o motivo. No modo avulso, o framework é só `.claude/`.
+- Commit automático: regra COMMIT no `CLAUDE.md`. Com o backup no GitHub e `Commit automático: sim` nas Preferências, o Code faz commit só dos arquivos que alterou e push ao fim de cada tarefa, depois de conferir que o `origin` não é o repositório do framework. Sem a linha (vaults anteriores), fica desligado; para ligar, `/instalar` › configurar o backup (`/instalar` 1.5.0).
+- `/instalar` 1.5.1 e `/processar-reuniao` 1.2.1: o CPF sai só do que vai para esses lugares. README, Ferramentas, Manual e O Método acompanham.
+- Depois de atualizar, feche e abra o Claude Code para a Guarda nova valer.
+
 ## 1.0.1 — 2026-11-19
 
 Tarefas recorrentes e a lista de candidatos à Galáxia.
