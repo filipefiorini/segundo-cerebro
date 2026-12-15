@@ -238,6 +238,38 @@ export function temCpf(texto: string): boolean {
   return false
 }
 
+// CPF: entra nas notas de conteúdo; fica fora do que é lido em toda sessão, do framework
+// (que vai a outros vaults pela atualização) e do título de tarefa. No avulso, o framework
+// é só `.claude/`.
+const CPF_PASTAS_FRAMEWORK = ['_docs/', '_templates/', '.claude/']
+const TITULO_LINHA = /^title:[^\r\n]*$/m
+
+function cpfRecusadoAqui(n: string, raiz: string, config: Config): string | null {
+  const rel = relativoAoVault(n, raiz)
+  if (rel === null) return null
+  const nome = nomeDoArquivo(rel)
+  if (ehSempreLido(n, raiz, config) || nome === 'claude.md' || nome === 'agents.md') {
+    return `${nome} é lido em toda sessão`
+  }
+  const pastas = config.completo ? CPF_PASTAS_FRAMEWORK : ['.claude/']
+  const pasta = pastas.find(p => rel.startsWith(p))
+  return pasta ? `${pasta} é framework` : null
+}
+
+export function cpfRecusado(n: string, raiz: string, config: Config, tool: string, texto: string): string | null {
+  if (relativoAoVault(n, raiz) === null) return null
+  const tarefa = ehTarefa(n, raiz, config)
+  if (tarefa && temCpf(nomeDoArquivo(n))) return 'CPF no nome do arquivo da tarefa; no corpo da tarefa, pode.'
+  if (!temCpf(texto)) return null
+  const lugar = cpfRecusadoAqui(n, raiz, config)
+  if (lugar) return `o texto contém um CPF; ${lugar}. Nas notas de conteúdo, CPF entra.`
+  if (tarefa && (tool === 'Write' || tool === 'Edit')) {
+    const titulo = texto.match(TITULO_LINHA)?.[0] ?? ''
+    if (temCpf(titulo)) return 'CPF no título da tarefa; no corpo da tarefa, pode.'
+  }
+  return null
+}
+
 export function temTelefone(texto: string): boolean {
   return (
     /\+55[\s\d()-]{8,}/.test(texto) ||
@@ -327,8 +359,8 @@ export function avaliarArquivo(
   const nome = nomeDoArquivo(n)
   if (ehCredencial(n)) return deny('SENSÍVEL', `escrita em ${nome} (credencial) é bloqueada.`)
   const texto = textoEscrito(tool, input)
-  const noVault = relativoAoVault(n, raiz) !== null
-  if (noVault && temCpf(texto)) return deny('SENSÍVEL', 'o texto contém um CPF; CPF nunca entra no vault.')
+  const cpf = cpfRecusado(n, raiz, config, tool, texto)
+  if (cpf) return deny('SENSÍVEL', cpf)
   if (ehTarefa(n, raiz, config)) {
     const motivo = tarefaSemPrazo(tool, texto, tool === 'Edit' ? String(input.old_string ?? '') : '')
     if (motivo) return deny('FONTE-DE-TAREFAS', motivo)
@@ -496,7 +528,7 @@ function regrasEmVigor(): string[] {
     return [
       'Modo: vault completo do Segundo Cérebro.',
       'Pede confirmação: escrita em governança (CLAUDE.md, VERSION, .segundo-cerebro-version, _DECISOES, _docs/, _templates/, .claude/, 02 - ÁREAS/Segundo Cérebro/, o próprio módulo); Write que sobrescreve nota existente; rm, mv, del, Remove-Item com alvo no vault ou relativo; git rm/mv/clean/restore/rebase, reset --hard, commit --amend; aplicar.ps1 e desfazer.ps1 da atualização; envio, escrita ou exclusão em conector.',
-      'Bloqueia: CPF em nota do vault; tarefa aberta gravada sem due; telefone em CLAUDE.md, memory.md e memory/; escrita em .env e credenciais; push forçado e reescrita de histórico do git.',
+      'Bloqueia: CPF em CLAUDE.md, AGENTS.md, memory.md, memory/, _docs/, _templates/, .claude/ e no título de tarefa (nas notas de conteúdo, CPF entra); tarefa aberta gravada sem due; telefone em CLAUDE.md, memory.md e memory/; escrita em .env e credenciais; push forçado e reescrita de histórico do git.',
     ]
   }
   const tarefas = config.pastaTarefas ? `tarefa aberta gravada sem due em ${config.pastaTarefas}; ` : ''
@@ -507,7 +539,7 @@ function regrasEmVigor(): string[] {
       ? `Descartadas das opções (com .., absolutas fora do vault, a própria raiz, ou pasta de tarefas além da primeira): ${descartadas.join(', ')}.`
       : '',
     `Pede confirmação: escrita em governança (${mostrar(lidas)}); Write que sobrescreve nota existente; rm, mv, del, Remove-Item com alvo no vault ou relativo; git rm/mv/clean/restore/rebase, reset --hard, commit --amend; envio, escrita ou exclusão em conector.`,
-    `Bloqueia: CPF em nota do vault; ${tarefas}telefone em ${mostrar(config.sempreLidos)}; escrita em .env e credenciais; push forçado e reescrita de histórico do git.`,
+    `Bloqueia: CPF em ${['CLAUDE.md', 'AGENTS.md', ...config.sempreLidos.filter(s => s !== 'claude.md' && s !== 'agents.md')].join(', ')} e .claude/${config.pastaTarefas ? ' e no título de tarefa' : ''} (nas notas de conteúdo, CPF entra); ${tarefas}telefone em ${mostrar(config.sempreLidos)}; escrita em .env e credenciais; push forçado e reescrita de histórico do git.`,
     config.pastaTarefas ? '' : 'Tarefa sem due: não vale (a opção "Pasta de tarefas" está vazia).',
   ].filter(Boolean)
 }

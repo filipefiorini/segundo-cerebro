@@ -54,9 +54,28 @@ const CASOS: Caso[] = [
   { nome: 'Edit em nota comum passa', tool: 'Edit', input: { file_path: `${V}02 - ÁREAS\\Trabalho\\nota existente.md`, old_string: 'a', new_string: 'b' }, espera: 'allow' },
   { nome: 'Write fora do vault passa', tool: 'Write', input: { file_path: 'C:\\Temp\\x.md', content: 'x' }, espera: 'allow' },
   // SENSÍVEL e FONTE-DE-TAREFAS
-  { nome: 'CPF válido em nota bloqueia', tool: 'Write', input: { file_path: `${V}00 - INBOX\\c.md`, content: `CPF ${CPF_VALIDO}` }, espera: 'deny' },
-  { nome: 'CPF sem máscara bloqueia', tool: 'Edit', input: { file_path: `${V}02 - ÁREAS\\Trabalho\\nota existente.md`, old_string: 'a', new_string: CPF_SEM_MASCARA }, espera: 'deny' },
+  { nome: 'CPF em nota de conteúdo passa', tool: 'Write', input: { file_path: `${V}00 - INBOX\\c.md`, content: `CPF ${CPF_VALIDO}` }, espera: 'allow' },
+  { nome: 'CPF sem máscara em nota existente passa', tool: 'Edit', input: { file_path: `${V}02 - ÁREAS\\Trabalho\\nota existente.md`, old_string: 'a', new_string: CPF_SEM_MASCARA }, espera: 'allow' },
+  { nome: 'CPF em nota de 04 - ARQUIVO passa', tool: 'Write', input: { file_path: `${V}04 - ARQUIVO\\c.md`, content: `CPF ${CPF_VALIDO}` }, espera: 'allow' },
   { nome: 'número com dígito errado passa', tool: 'Write', input: { file_path: `${V}00 - INBOX\\c.md`, content: `id ${CPF_INVALIDO}` }, espera: 'allow' },
+  { nome: 'CPF no CLAUDE.md bloqueia', tool: 'Edit', input: { file_path: `${V}CLAUDE.md`, old_string: 'a', new_string: CPF_VALIDO }, espera: 'deny', motivo: 'lido em toda sessão' },
+  { nome: 'CPF no CLAUDE.md de subpasta bloqueia', tool: 'Write', input: { file_path: `${V}01 - PROJETOS\\X\\CLAUDE.md`, content: CPF_VALIDO }, espera: 'deny', motivo: 'lido em toda sessão' },
+  { nome: 'CPF no AGENTS.md bloqueia', tool: 'Write', input: { file_path: `${V}AGENTS.md`, content: CPF_VALIDO }, espera: 'deny', motivo: 'lido em toda sessão' },
+  { nome: 'CPF no memory.md bloqueia', tool: 'Edit', input: { file_path: `${V}memory.md`, old_string: 'a', new_string: CPF_VALIDO }, espera: 'deny', motivo: 'lido em toda sessão' },
+  { nome: 'CPF em memory/ bloqueia', tool: 'Edit', input: { file_path: `${V}memory\\fatos.md`, old_string: 'a', new_string: CPF_SEM_MASCARA }, espera: 'deny', motivo: 'lido em toda sessão' },
+  { nome: 'CPF em _docs bloqueia', tool: 'Write', input: { file_path: `${V}_docs\\x.md`, content: CPF_VALIDO }, espera: 'deny', motivo: '_docs/ é framework' },
+  { nome: 'CPF em _templates bloqueia', tool: 'Write', input: { file_path: `${V}_templates\\x.md`, content: CPF_VALIDO }, espera: 'deny', motivo: 'framework' },
+  { nome: 'CPF em skill de .claude bloqueia', tool: 'Write', input: { file_path: `${V}.claude\\skills\\x\\SKILL.md`, content: CPF_VALIDO }, espera: 'deny', motivo: 'framework' },
+  { nome: 'CPF em _docs por caminho com .. bloqueia', tool: 'Write', input: { file_path: `${V}notas\\..\\_docs\\x.md`, content: CPF_VALIDO }, espera: 'deny', motivo: 'framework' },
+  { nome: 'CPF no _DECISOES pergunta, como governança', tool: 'Edit', input: { file_path: `${V}02 - ÁREAS\\Segundo Cérebro\\_DECISOES.md`, old_string: 'a', new_string: CPF_VALIDO }, espera: 'ask' },
+  { nome: 'CPF no corpo da tarefa passa', tool: 'Write', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, content: `${tarefa('status: open\ndue: 2026-11-09')}\nCliente CPF ${CPF_VALIDO}` }, espera: 'allow' },
+  { nome: 'Edit no corpo da tarefa com CPF passa', tool: 'Edit', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, old_string: 'a', new_string: `CPF ${CPF_SEM_MASCARA}` }, espera: 'allow' },
+  { nome: 'CPF no title da tarefa bloqueia', tool: 'Write', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, content: tarefa('status: open\ndue: 2026-11-09').replace('X — fazer', `X — ${CPF_VALIDO}`) }, espera: 'deny', motivo: 'título' },
+  { nome: 'Edit que põe CPF no title da tarefa bloqueia', tool: 'Edit', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, old_string: 'title: "X — fazer"', new_string: `title: "X — ${CPF_SEM_MASCARA}"` }, espera: 'deny', motivo: 'título' },
+  { nome: 'CPF no nome do arquivo da tarefa bloqueia', tool: 'Write', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\X ${CPF_SEM_MASCARA}.md`, content: tarefa('status: open\ndue: 2026-11-09') }, espera: 'deny', motivo: 'nome do arquivo' },
+  { nome: 'CPF no title de nota fora das tarefas passa', tool: 'Write', input: { file_path: `${V}02 - ÁREAS\\Trabalho\\ficha.md`, content: `---\ntitle: "Ficha ${CPF_VALIDO}"\n---\nx` }, espera: 'allow' },
+  { nome: 'CPF no nome de nota fora das tarefas passa', tool: 'Write', input: { file_path: `${V}02 - ÁREAS\\Trabalho\\X ${CPF_SEM_MASCARA}.md`, content: 'x' }, espera: 'allow' },
+  { nome: 'CPF fora do vault passa', tool: 'Write', input: { file_path: 'C:\\Temp\\c.md', content: `CPF ${CPF_VALIDO}` }, espera: 'allow' },
   { nome: 'tarefa nova com due vazio bloqueia', tool: 'Write', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, content: tarefa('status: open\ndue:') }, espera: 'deny' },
   { nome: 'tarefa nova sem linha due bloqueia', tool: 'Write', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, content: tarefa('status: open') }, espera: 'deny' },
   { nome: 'tarefa nova com due passa', tool: 'Write', input: { file_path: `${V}06 - TAREFAS\\Tarefas\\x.md`, content: tarefa('status: open\ndue: 2026-11-09\nprazo_padrao: true') }, espera: 'allow' },
@@ -213,7 +232,7 @@ test('veredito puro: raiz vazia devolve null (inerte)', () => {
 test('veredito puro: raiz com barra final e caminho em barra invertida', () => {
   const v = veredito('Edit', { file_path: `${V}CLAUDE.md`, old_string: 'a', new_string: 'b' }, `${RAIZ}\\`, 0)
   expect(v?.decision).toBe('ask')
-  const d = veredito('Write', { file_path: `${V}00 - INBOX\\c.md`, content: `CPF ${CPF_VALIDO}` }, RAIZ, 0)
+  const d = veredito('Write', { file_path: `${V}memory.md`, content: `CPF ${CPF_VALIDO}` }, RAIZ, 0)
   expect(d?.decision).toBe('deny')
 })
 
@@ -284,9 +303,13 @@ test('modo avulso com os padrões: valem as recusas e a governança padrão; nã
   expect(claude?.decision).toBe('ask')
   expect(claude?.reason ?? '').toContain('GRAVAÇÃO')
   expect(v('Write', { file_path: `${N}_docs\\x.md`, content: 'x' })).toBe(null)
-  const cpf = v('Write', { file_path: `${N}notas\\c.md`, content: `CPF ${CPF_VALIDO}` })
+  expect(v('Write', { file_path: `${N}notas\\c.md`, content: `CPF ${CPF_VALIDO}` })).toBe(null)
+  expect(v('Write', { file_path: `${N}_docs\\c.md`, content: `CPF ${CPF_VALIDO}` })).toBe(null)
+  const cpf = v('Edit', { file_path: `${N}CLAUDE.md`, old_string: 'a', new_string: `CPF ${CPF_VALIDO}` })
   expect(cpf?.decision).toBe('deny')
   expect(cpf?.reason ?? '').toContain('SENSÍVEL')
+  expect(v('Write', { file_path: `${N}AGENTS.md`, content: `CPF ${CPF_VALIDO}` })?.decision).toBe('deny')
+  expect(v('Write', { file_path: `${N}.claude\\x.md`, content: `CPF ${CPF_VALIDO}` })?.decision).toBe('deny')
   expect(v('Write', { file_path: `${N}.env`, content: 'X=1' })?.decision).toBe('deny')
   expect(v('Bash', { command: 'git push --force' })?.decision).toBe('deny')
   const rm = v('Bash', { command: 'rm notas/x.md' })
@@ -554,7 +577,24 @@ test('temCpf: ponto antes só bloqueia se precedido de dígito', () => {
   expect(temCpf(`Fim.${CPF_B}`)).toBe(true)
 })
 
-test('CPF seguido de ponto em nota é recusado', () => {
-  const d = veredito('Write', { file_path: `${V}00 - INBOX\\c.md`, content: `CPF ${CPF_B}.` }, RAIZ, 0)
+test('CPF seguido de ponto no memory.md é recusado', () => {
+  const d = veredito('Write', { file_path: `${V}memory.md`, content: `CPF ${CPF_B}.` }, RAIZ, 0)
   expect(d?.decision).toBe('deny')
+})
+
+test('modo avulso com pasta de tarefas: CPF no título recusado, no corpo passa', () => {
+  const c = configAvulsa({ pasta_tarefas: 'Tarefas' })
+  const v = (input: Record<string, unknown>) => veredito('Write', input, NOTAS, 0, c)
+  const corpo = `---\ntitle: "X — fazer"\nstatus: open\ndue: 2026-11-09\ntags: [task]\n---\nCPF ${CPF_B}`
+  expect(v({ file_path: `${N}Tarefas\\x.md`, content: corpo })).toBe(null)
+  expect(v({ file_path: `${N}Tarefas\\x.md`, content: corpo.replace('X — fazer', `X — ${CPF_B}`) })?.decision).toBe('deny')
+})
+
+test('/guarda lista onde o CPF é recusado e diz que nas notas entra', async ($, on) => {
+  motor(on, EXISTENTES)
+  await $.session.start({ cwd: RAIZ, surface: null, isInteractive: true })
+  const { text } = await $.command.run({ command: 'guarda' })
+  expect(text ?? '').toContain('título de tarefa')
+  expect(text ?? '').toContain('nas notas de conteúdo, CPF entra')
+  expect(text ?? '').not.toContain('CPF em nota do vault')
 })

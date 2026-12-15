@@ -8,7 +8,7 @@ description: |
   USE WHEN o usuário digitar "/processar-reuniao", "processar reunião",
   "registra a reunião de hoje", "nota da call com [nome]", "ata desta reunião",
   ou colar uma transcrição de reunião pedindo a nota.
-version: 1.2.0
+version: 1.2.1
 created: 2026-11-07
 updated: 2026-11-19
 tags: [skill]
@@ -83,7 +83,7 @@ Corpo: o embed `![[_assets/banner-reuniao.png]]` que o template traz, o título 
 - **Links Relacionados** — `_CONTEXTO` do escopo e notas de pessoa existentes (não criar nota de pessoa).
 - **Transcrição Completa** — seção nova ao fim, com a transcrição integral (`[HH:MM:SS] Nome: fala` quando houver marca de tempo). Só anotações, sem transcrição: a seção não entra.
 
-Sem dado SENSÍVEL fora do escopo; CPF e documentos nunca.
+Sem dado SENSÍVEL fora do escopo. CPF só no corpo da nota, quando a reunião o trouxe e o registro precisa dele; nunca no título de tarefa nem no nome da nota.
 
 ## Passo 5 — Tarefas
 
@@ -137,6 +137,7 @@ Exemplo, uma ideia passa:
 
 ## Changelog
 
+- 1.2.1 (2026-12-15) — CPF pode ficar no corpo da nota, quando a reunião o trouxe; nunca no título de tarefa nem no nome da nota (Guarda 1.1.0).
 - 1.2.0 (2026-11-19) — Passo 5b: cada candidato oferecido entra em `05 - GALÁXIA/_CANDIDATOS.md`, também quando o Passo 6 é cancelado; aprovado ou negado de forma expressa, sai; sem manifestação, fica para a próxima revisão.
 - 1.1.1 (2026-11-12) — palavra da transcrição que não dê para identificar com segurança fica como está e é citada na resposta final.
 - 1.1.0 (2026-11-08) — novo Passo 5b, Candidatos à Galáxia: o resumo final lista até três ideias da ata que passam no filtro da Galáxia, com a camada sugerida; fora da aprovação do Passo 6, nada é gravado; se a pessoa cancelar, nada é gravado e os candidatos só aparecem no resumo final.
