@@ -81,7 +81,7 @@ O original da captura vai para `04 - ARQUIVO/INBOX/` depois de gravado, com a su
 
 - **Constituição:** a cada sessão ele lê o `CLAUDE.md` e segue as regras de lá; em conflito ou dúvida de destino, pergunta antes de gravar.
 - **Zero Trust:** cada integração tem um escopo escrito (o que pode, o que não pode); fora dele, ele confirma antes.
-- **Guarda:** um módulo confere cada ação contra as regras: pede confirmação em governança, sobrescrita e comando destrutivo, e recusa CPF em nota. Leia o que ela mostra antes de aceitar.
+- **Guarda:** um módulo confere cada ação contra as regras: pede confirmação em governança, sobrescrita e comando destrutivo, e recusa CPF onde ele não deve ficar (`CLAUDE.md`, memória, framework, título de tarefa). Leia o que ela mostra antes de aceitar.
 - **Confirmação:** mover, arquivar, renomear, apagar ou enviar só acontece com o seu sim, e ele lê o resultado antes de dizer que terminou.
 - **Sensível:** saúde, finanças pessoais, jurídico, família e credenciais não entram nos arquivos lidos em toda sessão.
 

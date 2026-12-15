@@ -43,7 +43,7 @@ The whole method fits on one page: [`_docs/O Método.md`](_docs/O%20M%C3%A9todo.
 Two examples of how this shows up in a session:
 
 - You ask Claude to add a new rule to `CLAUDE.md`: every meeting note gets the `reuniao` tag. It shows the change in the chat. When it is time to write, the Guard holds the write and asks whether you confirm, with the file path and the summary of the change. The rule only goes in if you accept.
-- You paste a client's record, with their CPF, and ask for a note. The Guard refuses the write and the note is not created with the number. Claude explains the refusal and you decide how to go on. `/guarda liberar` does not change this: it only suspends confirmations, and refusals still apply.
+- You paste a client's record, with their CPF, and ask for a task to call them back. The CPF can go in the body of the task; if it lands in the task title, or in `CLAUDE.md`, the Guard refuses the write. Claude explains the refusal and you decide how to go on. `/guarda liberar` does not change this: it only suspends confirmations, and refusals still apply.
 
 A connector is the link, set up by you on claude.ai, between Claude and a service of yours. When the Guard asks for confirmation, `/instalar` teaches you to read it like this:
 

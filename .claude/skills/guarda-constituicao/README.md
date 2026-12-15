@@ -16,7 +16,7 @@ A raiz do vault é a pasta onde a sessão abre. Se ela não tiver `segundo-cereb
 
 ## O que recusa
 
-- CPF válido em nota do vault.
+- CPF válido em `CLAUDE.md` e `AGENTS.md` (em qualquer pasta), `memory.md` e `memory/`, lidos em toda sessão; em `_docs/`, `_templates/` e `.claude/`, o framework que a atualização leva a outros vaults; e no título ou no nome do arquivo de uma tarefa. Nas notas de conteúdo, inclusive no corpo da tarefa, CPF entra (desde a 1.1.0).
 - Tarefa aberta em `06 - TAREFAS/Tarefas/` gravada sem `due`, ou `Edit` que deixa o `due` vazio.
 - Telefone em `CLAUDE.md`, `memory.md` ou `memory/`, lidos em toda sessão.
 - Escrita em `.env` e arquivos de credencial.
@@ -64,7 +64,7 @@ A Guarda continua sem ler arquivo do vault: a configuração vem só dessas opç
 
 Por fim, abra uma sessão nova no vault e rode `/guarda` para conferir que está ativa: deve aparecer "Modo: avulso…".
 
-**Vale no modo avulso:** recusa de CPF em nota, de escrita em `.env` e credenciais, de telefone nos arquivos lidos em toda sessão, de push forçado e de reescrita de histórico; confirmação em comando destrutivo, em `Write` que sobrescreve nota existente, em escrita em conector e na governança listada. Tarefa sem `due`, só com a pasta de tarefas preenchida.
+**Vale no modo avulso:** recusa de CPF em `CLAUDE.md`, `AGENTS.md`, nos arquivos lidos em toda sessão, em `.claude/` e, com a pasta de tarefas preenchida, no título de tarefa; de escrita em `.env` e credenciais, de telefone nos arquivos lidos em toda sessão, de push forçado e de reescrita de histórico; confirmação em comando destrutivo, em `Write` que sobrescreve nota existente, em escrita em conector e na governança listada. Tarefa sem `due`, só com a pasta de tarefas preenchida.
 
 **Não vale no modo avulso:** a confirmação da atualização do framework (`aplicar.ps1`, `desfazer.ps1`), as regras de `.segundo-cerebro/`, a proteção desta pasta do módulo e a governança fixa do framework (`_docs/`, `_templates/`, `_DECISOES.md`, `CLAUDE.md` em subpasta), a não ser que você as liste.
 

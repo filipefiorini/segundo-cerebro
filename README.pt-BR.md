@@ -41,7 +41,7 @@ O método inteiro cabe numa página: [`_docs/O Método.md`](_docs/O%20M%C3%A9tod
 Dois exemplos de como isso aparece numa sessão:
 
 - Você pede ao Claude que acrescente ao `CLAUDE.md` uma regra nova: toda nota de reunião leva a tag `reuniao`. Ele mostra a mudança no chat. Na hora de gravar, a Guarda segura a escrita e pergunta se você confirma, com o caminho do arquivo e o resumo da mudança. A regra só entra se você aceitar.
-- Você cola a ficha de um cliente, com o CPF dele, e pede uma nota. A Guarda recusa a gravação e a nota não é criada com o número. O Claude explica a recusa e você decide como seguir. O `/guarda liberar` não muda isso: ele suspende só as confirmações, e as recusas continuam valendo.
+- Você cola a ficha de um cliente, com o CPF dele, e pede uma tarefa para retornar a ligação. O CPF pode ir no corpo da tarefa; se ele cair no título da tarefa, ou no `CLAUDE.md`, a Guarda recusa a gravação. O Claude explica a recusa e você decide como seguir. O `/guarda liberar` não muda isso: ele suspende só as confirmações, e as recusas continuam valendo.
 
 Conector é a ligação, feita por você no claude.ai, entre o Claude e um serviço seu. Quando a Guarda pedir confirmação, o `/instalar` ensina a ler assim:
 
