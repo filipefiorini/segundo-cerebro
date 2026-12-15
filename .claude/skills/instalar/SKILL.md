@@ -6,7 +6,7 @@ description: |
   Tudo pelo chat, grava só com aprovação, pode retomar. Num vault instalado, revisa ou liga
   uma peça. USE WHEN "/instalar", "instalar o vault", "retomar a instalação" ou sem
   `.segundo-cerebro-version`.
-version: 1.5.0
+version: 1.5.1
 created: 2026-11-07
 updated: 2026-11-23
 tags: [skill]
@@ -118,6 +118,7 @@ Cada uma acrescenta uma linha à seção "Depois da instalação" do log. `.segu
 
 ## Changelog
 
+- 1.5.1 (2026-12-15) — CPF no material dos projetos: sai só do que vai para `CLAUDE.md`, `memory`, framework ou título de tarefa, onde a Guarda 1.1.0 o recusa; nas notas, fica se a pessoa pedir.
 - 1.5.0 (2026-11-23) — passo 10 na etapa 8: com o backup conferido, o Code pergunta se pode fazer commit e push sozinho ao fim de cada tarefa, só dos arquivos que alterou (regra COMMIT do `CLAUDE.md`). A resposta vai para a linha `Commit automático` da nova seção "Preferências", no primeiro bloco `usuario:`, que a etapa 3 passa a gravar com `não`. O log ganha `commit_automatico`; a opção 4 da segunda execução, com o backup já ligado, faz só esse passo.
 - 1.4.4 (2026-11-18) — achados do teste de instalação: a etapa 0 avisa que a conferência leva um ou dois minutos antes de ler e, com o vault dentro do OneDrive, explica o risco e deixa a pessoa decidir se segue ali; a etapa 1 diz quanto tempo os plugins levam; a etapa 5 tira os CPFs do material antes de propor a gravação e diz quantos tirou.
 - 1.4.3 (2026-11-12) — achados do ensaio: na etapa 2, quando a pessoa dá só os nomes das áreas, o Code propõe uma frase por área a partir do que ela contou, para aprovar ou ajustar, em vez de pedir as frases. Nova regra 11: resposta que não casa com nenhuma opção da pergunta volta como pergunta, sem palpite e sem proposta de gravação.

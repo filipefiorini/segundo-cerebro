@@ -1,7 +1,7 @@
 {
   "name": "guarda-constituicao",
-  "version": "1.0.2",
-  "description": "Faz valer no Claude Code as regras da Constituição do Segundo Cérebro: pede confirmação em governança, sobrescrita, comando destrutivo e escrita em conector; recusa CPF, tarefa sem prazo, telefone em arquivo lido em toda sessão, credencial e push forçado.",
+  "version": "1.1.0",
+  "description": "Faz valer no Claude Code as regras da Constituição do Segundo Cérebro: pede confirmação em governança, sobrescrita, comando destrutivo e escrita em conector; recusa CPF em arquivo lido em toda sessão, no framework e no título de tarefa, tarefa sem prazo, telefone em arquivo lido em toda sessão, credencial e push forçado.",
   "author": { "name": "Segundo Cérebro" },
   "license": "MIT",
   "defaultEnabled": true,
